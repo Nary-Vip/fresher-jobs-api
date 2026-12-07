@@ -57,7 +57,8 @@ def fresher_feed(jobs):
 def search(jobs, city=None, role_contains=None, fresher_only=True):
     """Clean, deduped posts filtered by city and role text, newest first.
     `city` accepts any spelling normalize_city understands; `role_contains`
-    is a case-insensitive match on the title. Blank values mean "no filter"."""
+    is a case-insensitive match on the title. Blank values mean "no filter".
+    Same-day posts are ordered by id, higher first."""
     if fresher_only:
         pool = fresher_feed(jobs)
     else:
@@ -68,4 +69,4 @@ def search(jobs, city=None, role_contains=None, fresher_only=True):
     if role_contains and role_contains.strip():
         needle = role_contains.strip().lower()
         pool = [j for j in pool if needle in j["title"].lower()]
-    return sorted(pool, key=lambda j: j["posted_on"], reverse=True)
+    return sorted(pool, key=lambda j: (j["posted_on"], j.get("id", "")), reverse=True)

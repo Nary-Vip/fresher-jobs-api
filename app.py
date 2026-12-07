@@ -1,11 +1,28 @@
-from typing import Optional
+from datetime import date
+from typing import List, Optional
 
 from fastapi import FastAPI, Query
 from fastapi.responses import RedirectResponse
+from pydantic import BaseModel
 
 from jobfeed.feed import load, search
 
 JOBS = load()
+
+
+class Job(BaseModel):
+    id: str
+    title: str
+    company: str
+    city: str
+    experience: str
+    posted_on: date
+    url: str
+
+
+class JobsResponse(BaseModel):
+    count: int
+    jobs: List[Job]
 
 app = FastAPI(
     title="Fresher's Job Feed",
@@ -19,7 +36,7 @@ def root():
     return RedirectResponse("/docs")
 
 
-@app.get("/jobs")
+@app.get("/jobs", response_model=JobsResponse)
 def list_jobs(
     city: Optional[str] = Query(None, description="City in any common spelling, e.g. Pune, bangalore, Gurgaon"),
     q: Optional[str] = Query(None, description="Case-insensitive text to match in the job title, e.g. analyst"),

@@ -1,40 +1,43 @@
 from jobfeed.feed import search, load
 
 
-def job(id, title="Data Analyst", city="Pune", experience="Fresher", posted_on="2026-11-10", url=None):
-    return {"id": id, "title": title, "company": "Acme Labs", "city": city,
-            "experience": experience, "posted_on": posted_on, "url": url or f"https://x/{id}"}
-
-
-def test_filters_by_city_in_any_spelling():
-    jobs = [job("A", city="bangalore"), job("B", city="Bengaluru"), job("C", city="Pune")]
+def test_filters_by_city_in_any_spelling(make_job):
+    jobs = [make_job("A", city="bangalore"), make_job("B", city="Bengaluru"), make_job("C", city="Pune")]
     assert {j["id"] for j in search(jobs, city="BANGALORE")} == {"A", "B"}
 
 
-def test_role_contains_is_case_insensitive_on_title():
-    jobs = [job("A", title="Data Analyst"), job("B", title="Backend Engineer")]
+def test_role_contains_is_case_insensitive_on_title(make_job):
+    jobs = [make_job("A", title="Data Analyst"), make_job("B", title="Backend Engineer")]
     assert [j["id"] for j in search(jobs, role_contains="ANALYST")] == ["A"]
 
 
-def test_newest_first():
-    jobs = [job("A", posted_on="2026-11-02"), job("B", posted_on="2026-11-20"), job("C", posted_on="2026-11-11")]
+def test_newest_first(make_job):
+    jobs = [make_job("A", posted_on="2026-11-02"), make_job("B", posted_on="2026-11-20"), make_job("C", posted_on="2026-11-11")]
     assert [j["id"] for j in search(jobs)] == ["B", "C", "A"]
 
 
-def test_fresher_only_toggle():
-    jobs = [job("A"), job("B", experience="5+ years")]
+def test_same_day_posts_have_a_stable_order(make_job):
+    jobs = [make_job("J002", posted_on="2026-11-05"), make_job("J010", posted_on="2026-11-05"),
+            make_job("J001", posted_on="2026-11-09")]
+    order = [j["id"] for j in search(jobs)]
+    assert order == ["J001", "J010", "J002"]
+    assert [j["id"] for j in search(list(reversed(jobs)))] == order
+
+
+def test_fresher_only_toggle(make_job):
+    jobs = [make_job("A"), make_job("B", experience="5+ years")]
     assert [j["id"] for j in search(jobs)] == ["A"]
     assert {j["id"] for j in search(jobs, fresher_only=False)} == {"A", "B"}
 
 
-def test_no_filters_and_blank_filters_return_whole_feed():
-    jobs = [job("A"), job("B", city="Remote")]
+def test_no_filters_and_blank_filters_return_whole_feed(make_job):
+    jobs = [make_job("A"), make_job("B", city="Remote")]
     assert len(search(jobs)) == len(search(jobs, city="  ", role_contains="")) == 2
 
 
-def test_deduped_even_when_not_fresher_only():
-    jobs = [job("A", experience="5+ years", url="https://x/1"),
-            job("B", experience="5+ years", url="https://x/1?utm_source=feed")]
+def test_deduped_even_when_not_fresher_only(make_job):
+    jobs = [make_job("A", experience="5+ years", url="https://x/1"),
+            make_job("B", experience="5+ years", url="https://x/1?utm_source=feed")]
     assert len(search(jobs, fresher_only=False)) == 1
 
 
