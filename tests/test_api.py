@@ -28,3 +28,12 @@ def test_fresher_only_false_returns_more():
 
 def test_bad_boolean_is_rejected():
     assert client.get("/jobs", params={"fresher_only": "maybe"}).status_code == 422
+
+
+def test_home_page_is_served():
+    r = client.get("/")
+    assert r.status_code == 200
+    assert r.headers["content-type"].startswith("text/html")
+    assert 'id="city"' in r.text and 'id="search"' in r.text
+    assert client.get("/static/style.css").status_code == 200
+    assert client.get("/static/app.js").status_code == 200

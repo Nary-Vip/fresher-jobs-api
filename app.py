@@ -1,13 +1,16 @@
 from datetime import date
+from pathlib import Path
 from typing import List, Optional
 
 from fastapi import FastAPI, Query
-from fastapi.responses import RedirectResponse
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from jobfeed.feed import load, search
 
 JOBS = load()
+STATIC_DIR = Path(__file__).resolve().parent / "static"
 
 
 class Job(BaseModel):
@@ -24,16 +27,19 @@ class JobsResponse(BaseModel):
     count: int
     jobs: List[Job]
 
+
 app = FastAPI(
     title="Fresher's Job Feed",
     version="0.0.1",
     description="Cleaned, deduplicated job posts for freshers.",
 )
 
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+
 
 @app.get("/", include_in_schema=False)
 def root():
-    return RedirectResponse("/docs")
+    return FileResponse(STATIC_DIR / "index.html")
 
 
 @app.get("/jobs", response_model=JobsResponse)

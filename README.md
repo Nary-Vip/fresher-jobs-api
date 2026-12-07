@@ -17,7 +17,8 @@ pytest -q                             # 20 tests
 uvicorn app:app --reload
 ```
 
-- API docs: http://127.0.0.1:8000/docs (`/` redirects there)
+- Page: http://127.0.0.1:8000/ (mobile-first fresher feed with a city filter and role search, built on `/jobs`)
+- API docs: http://127.0.0.1:8000/docs
 - Example: http://127.0.0.1:8000/jobs?city=Pune&q=analyst
 
 ## `GET /jobs`
@@ -51,7 +52,8 @@ Results are newest first; same-day posts are ordered by id.
 
 ```
 jobfeed/feed.py   load, normalize_city, min_years, is_fresher, dedupe, fresher_feed, search
-app.py            FastAPI app (GET /jobs)
+app.py            FastAPI app (GET /jobs, serves the page at /)
+static/           the page: index.html, style.css, app.js (plain HTML/CSS/JS)
 data/jobs.json    325 fictional job posts
 tests/            starter tests + tests for the fixes, search and the API
 ```

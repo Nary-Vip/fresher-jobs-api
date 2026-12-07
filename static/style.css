@@ -1,0 +1,113 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: #1b2340;
+  background: #f3f5f9;
+}
+
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 32px;
+}
+
+.subtitle {
+  margin: 0 0 20px;
+  color: #5b6478;
+}
+
+.filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.filters label {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.filters select,
+.filters input {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: normal;
+  color: inherit;
+  border: 1px solid #cfd5e1;
+  border-radius: 6px;
+  background: #fff;
+}
+
+#count {
+  color: #5b6478;
+  margin: 0 0 8px;
+}
+
+#jobs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.job {
+  padding: 14px 0;
+  border-bottom: 1px solid #d9dee8;
+}
+
+.job a {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1b2340;
+  text-decoration: none;
+}
+
+.job a:hover {
+  text-decoration: underline;
+}
+
+.job p {
+  margin: 2px 0 6px;
+  color: #5b6478;
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 14px;
+  background: #ffe08a;
+  border-radius: 4px;
+}
+
+.date {
+  float: right;
+  margin-left: 12px;
+  font-size: 14px;
+  color: #5b6478;
+}
+
+footer {
+  margin-top: 24px;
+  font-size: 14px;
+  color: #5b6478;
+}
+
+@media (max-width: 400px) {
+  .filters {
+    flex-direction: column;
+  }
+}

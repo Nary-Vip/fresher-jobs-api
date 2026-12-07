@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fresher jobs</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Fresher jobs</h1>
+    <p class="subtitle">Jobs that take 0 to 1 years of experience, newest first.</p>
+
+    <div class="filters">
+      <label>
+        City
+        <select id="city">
+          <option value="">All cities</option>
+        </select>
+      </label>
+      <label>
+        Role
+        <input id="search" type="search" placeholder="e.g. analyst">
+      </label>
+    </div>
+
+    <p id="count">Loading...</p>
+    <ul id="jobs"></ul>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
