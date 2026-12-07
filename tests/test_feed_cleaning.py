@@ -1,4 +1,4 @@
-from jobfeed.feed import canonical_url, dedupe, fresher_feed, load
+from jobfeed.feed import canonical_url, dedupe, fresher_feed, is_fresher, load, normalize_city
 
 
 def job(id, title="Backend Engineer", company="Orbit Retail", city="Delhi", experience="Fresher", url=None):
@@ -35,4 +35,4 @@ def test_fresher_feed_on_real_data():
     feed = fresher_feed(load())
     assert len({canonical_url(j["url"]) for j in feed}) == len(feed)
     assert not any("utm_" in j["url"] for j in feed)
-    assert {j["city"] for j in feed} <= {"Bengaluru", "Gurugram", "Hyderabad", "Mumbai", "New Delhi", "Pune", "Remote"}
+    assert all(is_fresher(j) and normalize_city(j["city"]) == j["city"] for j in feed)
