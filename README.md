@@ -1,6 +1,8 @@
-# job-feed-starter
+# fresher-jobs-api
 
 A small Python job feed. `jobfeed/feed.py` cleans `data/jobs.json` (325 fictional posts) into a fresher-only feed, and `app.py` serves it over HTTP with FastAPI.
+
+**Live:** https://fresher-jobs-api.vercel.app ([API docs](https://fresher-jobs-api.vercel.app/docs), [example query](https://fresher-jobs-api.vercel.app/jobs?city=Pune&q=analyst))
 
 ## Setup
 
@@ -8,7 +10,7 @@ Python 3.10+.
 
 ```bash
 pip install -r requirements-dev.txt   # app + test tools
-pytest -q                             # 20 tests
+pytest -q
 ```
 
 ## Run the API
@@ -57,5 +59,9 @@ static/           the page: index.html, style.css, app.js (plain HTML/CSS/JS)
 data/jobs.json    325 fictional job posts
 tests/            starter tests + tests for the fixes, search and the API
 ```
+
+## Deployment
+
+Deployed on Vercel, which picks up `app.py` automatically, so there's no config. Pushing to `main` redeploys.
 
 See `ISSUE.md` for the original brief and `NOTES.md` for what broke and what changed.
